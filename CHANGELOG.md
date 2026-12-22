@@ -5,6 +5,16 @@ All notable changes to this project are documented here. Format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each commit
 uses [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [Unreleased]
+
+### Added
+
+- Composer (`composer.lock`) parser for the Packagist ecosystem
+  ([#14](https://github.com/mkbhardwas12/pwned-deps/pull/14)).
+- CycloneDX and SPDX JSON SBOMs as `check` input (`bom.json`,
+  `*.cdx.json`, `*.spdx.json`, or any JSON file that looks like an
+  SBOM) ([#15](https://github.com/mkbhardwas12/pwned-deps/pull/15)).
+
 ## [0.2.0] - 2026-09-19
 
 Strategy release: the campaign feed pivots from "enumerate every bad
@@ -165,8 +175,6 @@ way the tool could say "clean" when it had not actually checked.
 
 First public release on PyPI.
 
-## [Unreleased]
-
 ### Added
 
 - `pwned-deps audit-repo PATH` — forensic on-disk file scanner.
@@ -243,7 +251,7 @@ First public release on PyPI.
   fail the case-sensitive matcher. Documented the OSV vocabulary
   explicitly to prevent future contributors hitting the same bug.
 
-## [0.1.0] — initial release
+### Project skeleton
 
 - Project skeleton: `pyproject.toml` (Hatchling, Python ≥3.10,
   Apache-2.0), `src/pwned_deps/__init__.py` exposing `__version__`,

@@ -5,6 +5,42 @@ All notable changes to this project are documented here. Format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each commit
 uses [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [Unreleased]
+
+## [0.3.0] - 2026-12-22
+
+Three new input formats, all contributed from outside the project.
+
+### Added
+
+- Composer (`composer.lock`) parser for the Packagist ecosystem
+  ([#14](https://github.com/mkbhardwas12/pwned-deps/pull/14)).
+- CycloneDX and SPDX JSON SBOMs as `check` input (`bom.json`,
+  `*.cdx.json`, `*.spdx.json`, or any JSON file that looks like an
+  SBOM) ([#15](https://github.com/mkbhardwas12/pwned-deps/pull/15)).
+- NuGet (`packages.lock.json`) parser, deduplicated across target
+  frameworks ([#24](https://github.com/mkbhardwas12/pwned-deps/pull/24)).
+
+### Fixed
+
+- The pre-commit hooks now fire on `composer.lock`,
+  `packages.lock.json`, `bom.json`, `*.cdx.json` and `*.spdx.json`.
+  Before, changes to those files never triggered a scan.
+- `requirements.lock` regenerated. Dependabot had raised the floors in
+  `requirements.in` (pytest, ruff, tomli) without updating the hashed
+  lock, so CI kept installing versions below those floors. The
+  regeneration also lifts two transitive pins past advisories that
+  the release dogfood scan reported: `anyio` 4.13.0 → 4.16.0
+  (GHSA-82r6-8w77-94w6) and `certifi` 2026.4.22 → 2026.11.20
+  (GHSA-6q48-6c7w-9gw2). The dogfood scan is clean again (exit 0).
+
+### Changed
+
+- GitHub Actions bumped to new SHA pins (setup-python 7.1.0,
+  gh-action-pypi-publish 1.14.3, action-gh-release 3.0.4,
+  codeql upload-sarif 4.39.3) ([#23](https://github.com/mkbhardwas12/pwned-deps/pull/23)).
+- Action `version` default, README and the PR-comment example now pin 0.3.0.
+
 ## [0.2.0] - 2026-09-19
 
 Strategy release: the campaign feed pivots from "enumerate every bad
@@ -165,8 +201,6 @@ way the tool could say "clean" when it had not actually checked.
 
 First public release on PyPI.
 
-## [Unreleased]
-
 ### Added
 
 - `pwned-deps audit-repo PATH` — forensic on-disk file scanner.
@@ -243,7 +277,7 @@ First public release on PyPI.
   fail the case-sensitive matcher. Documented the OSV vocabulary
   explicitly to prevent future contributors hitting the same bug.
 
-## [0.1.0] — initial release
+### Project skeleton
 
 - Project skeleton: `pyproject.toml` (Hatchling, Python ≥3.10,
   Apache-2.0), `src/pwned_deps/__init__.py` exposing `__version__`,

@@ -526,7 +526,7 @@ can't escape the append-only log.
 ### GitHub Actions (one line)
 
 ```yaml
-- uses: mkbhardwas12/pwned-deps@v0.2.0
+- uses: mkbhardwas12/pwned-deps@v0.3.0
   with:
     path: .
     fail-on: compromised   # also: `incomplete` (1/3/4), `any` (all non-zero) or `never`
@@ -616,7 +616,7 @@ become clickable.
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/mkbhardwas12/pwned-deps
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: pwned-deps           # online (api.osv.dev)
       # or:

@@ -3,7 +3,7 @@
 #
 #   repos:
 #     - repo: https://github.com/mkbhardwas12/pwned-deps
-#       rev: v0.1.0
+#       rev: v0.3.0
 #       hooks:
 #         - id: pwned-deps
 #
@@ -31,7 +31,12 @@
         .*Cargo\.lock|
         .*go\.sum|
         .*pom\.xml|
-        .*Gemfile\.lock
+        .*Gemfile\.lock|
+        .*composer\.lock|
+        .*packages\.lock\.json|
+        .*bom\.json|
+        .*\.cdx\.json|
+        .*\.spdx\.json
     )$
 
 - id: pwned-deps-offline
@@ -54,5 +59,10 @@
         .*Cargo\.lock|
         .*go\.sum|
         .*pom\.xml|
-        .*Gemfile\.lock
+        .*Gemfile\.lock|
+        .*composer\.lock|
+        .*packages\.lock\.json|
+        .*bom\.json|
+        .*\.cdx\.json|
+        .*\.spdx\.json
     )$

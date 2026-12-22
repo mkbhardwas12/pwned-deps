@@ -1,6 +1,6 @@
 # pwned-deps GitHub Action
 #
-# Composite action — `uses: mkbhardwas12/pwned-deps@v0.2.0`.
+# Composite action — `uses: mkbhardwas12/pwned-deps@v0.3.0`.
 #
 # Scans every recognised lockfile under the given path, emits SARIF,
 # and (if `upload-sarif: true`) uploads it to GitHub Code Scanning.
@@ -49,7 +49,7 @@ inputs:
                          Used by this repo's action self-test, and by
                          forks developing against an unreleased revision.
     required: false
-    default: "0.2.0"
+    default: "0.3.0"
   fail-on:
     description: |
       Which exit codes fail the step.

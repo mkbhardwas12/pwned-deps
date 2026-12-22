@@ -7,6 +7,10 @@ uses [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+Three new input formats, all contributed from outside the project.
+
 ### Added
 
 - Composer (`composer.lock`) parser for the Packagist ecosystem
@@ -14,6 +18,28 @@ uses [Conventional Commits](https://www.conventionalcommits.org/).
 - CycloneDX and SPDX JSON SBOMs as `check` input (`bom.json`,
   `*.cdx.json`, `*.spdx.json`, or any JSON file that looks like an
   SBOM) ([#15](https://github.com/mkbhardwas12/pwned-deps/pull/15)).
+- NuGet (`packages.lock.json`) parser, deduplicated across target
+  frameworks ([#24](https://github.com/mkbhardwas12/pwned-deps/pull/24)).
+
+### Fixed
+
+- The pre-commit hooks now fire on `composer.lock`,
+  `packages.lock.json`, `bom.json`, `*.cdx.json` and `*.spdx.json`.
+  Before, changes to those files never triggered a scan.
+- `requirements.lock` regenerated. Dependabot had raised the floors in
+  `requirements.in` (pytest, ruff, tomli) without updating the hashed
+  lock, so CI kept installing versions below those floors. The
+  regeneration also lifts two transitive pins past advisories that
+  the release dogfood scan reported: `anyio` 4.13.0 → 4.16.0
+  (GHSA-82r6-8w77-94w6) and `certifi` 2026.4.22 → 2026.11.20
+  (GHSA-6q48-6c7w-9gw2). The dogfood scan is clean again (exit 0).
+
+### Changed
+
+- GitHub Actions bumped to new SHA pins (setup-python 7.1.0,
+  gh-action-pypi-publish 1.14.3, action-gh-release 3.0.4,
+  codeql upload-sarif 4.39.3) ([#23](https://github.com/mkbhardwas12/pwned-deps/pull/23)).
+- Action `version` default, README and the PR-comment example now pin 0.3.0.
 
 ## [0.2.0] - 2026-09-19
 
